@@ -176,7 +176,7 @@ export const FALLBACK_PRODUCTS: Product[] = MANIFEST_ITEMS.map((item, idx) => {
     shelf_life: item.category_slug === 'edible-oils' || item.category_slug === 'spices' ? '12 months from packaging' : '9 months from packaging',
     origin: 'India (Processed & Packed in Ahmedabad, Gujarat)',
     hsn_code: item.category_slug === 'honey' ? '04090000' : item.category_slug === 'edible-oils' ? '15089091' : '09109100',
-    gst_rate: item.category_slug === 'honey' || item.category_slug === 'spices' || item.category_slug === 'edible-oils' ? 5 : 12,
+    gst_rate: 5,
     badge: item.badge,
     featured: item.featured,
     status: 'published',

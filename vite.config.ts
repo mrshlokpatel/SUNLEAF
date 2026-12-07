@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import { fileURLToPath, URL } from 'node:url';
 
 export default defineConfig({
-  base: process.env.GITHUB_PAGES === 'true' ? '/SUNLEAF/' : '/',
+  base: '/',
   plugins: [react()],
   server: {
     port: 5173,
@@ -19,10 +19,10 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           if (id.includes('node_modules')) {
-            if (id.includes('react') || id.includes('react-router-dom')) return 'vendor-react';
+            if (/node_modules\/(react|react-dom|react-router|react-router-dom|scheduler)\//.test(id)) return 'vendor-react';
             if (id.includes('@supabase')) return 'vendor-supabase';
-            if (id.includes('framer-motion') || id.includes('gsap') || id.includes('lenis')) return 'vendor-motion';
-            if (id.includes('jspdf')) return 'vendor-pdf';
+            if (/node_modules\/(framer-motion|motion-dom|motion-utils|gsap|lenis)\//.test(id)) return 'vendor-motion';
+            if (/node_modules\/(jspdf|jspdf-autotable)\//.test(id)) return 'vendor-pdf';
           }
         },
       },

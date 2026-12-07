@@ -139,7 +139,7 @@ function generateSqlSeed(items) {
     const retailMrp = Math.round(retailPrice * 1.15);
     const bulkUnitPrice = Math.round(retailPrice * 7.5);
     const weightG = Number(item.weight_g) || 100;
-    const gstRate = ['honey', 'spices', 'edible-oils'].includes(item.category_slug) ? 5 : 12;
+    const gstRate = 5;
     const hsn = item.category_slug === 'honey' ? '04090000' : item.category_slug === 'edible-oils' ? '15089091' : '09109100';
     const shelfLife = ['spices', 'edible-oils'].includes(item.category_slug) ? '12 months from packaging' : '9 months from packaging';
     const needsReshoot = item.needs_reshoot === 'true';
@@ -162,7 +162,7 @@ prod AS (
   INSERT INTO public.products (sku, slug, name, category_id, short_description, description, benefits, ingredients, nutrition, shelf_life, origin, hsn_code, gst_rate, badge, featured, status, seo_title, seo_description)
   SELECT ${sqlStr(item.sku)}, ${sqlStr(item.slug)}, ${sqlStr(item.name)}, cat.id, ${sqlStr(item.short_description)}, ${sqlStr(fullDesc)}, ${sqlStr(benefitsJson)}::jsonb, ${sqlStr(`100% ${item.name}`)}, ${sqlStr(nutritionJson)}::jsonb, ${sqlStr(shelfLife)}, 'India (Ahmedabad, Gujarat)', ${sqlStr(hsn)}, ${gstRate}, ${sqlStr(item.badge || null)}, ${featured}, 'published', ${sqlStr(`${item.name} — Sunleaf Spices`)}, ${sqlStr(item.short_description)}
   FROM cat
-  ON CONFLICT (slug) DO UPDATE SET name = EXCLUDED.name, short_description = EXCLUDED.short_description
+  ON CONFLICT (slug) DO UPDATE SET name = EXCLUDED.name, short_description = EXCLUDED.short_description, gst_rate = EXCLUDED.gst_rate
   RETURNING id
 ),
 img AS (
@@ -222,7 +222,7 @@ async function seedLiveSupabase(items) {
     const basePrice = defaultPriceByCategory(item.category_slug);
     const retailPrice = basePrice + (idx % 4) * 15;
     const bulkUnitPrice = Math.round(retailPrice * 7.5);
-    const gstRate = ['honey', 'spices', 'edible-oils'].includes(item.category_slug) ? 5 : 12;
+    const gstRate = 5;
 
     const { data: prod, error: prodErr } = await supabase
       .from('products')
