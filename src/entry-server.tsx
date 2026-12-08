@@ -7,11 +7,13 @@ import App from './App';
 export function render(url: string) {
   const helmetContext: { helmet?: HelmetServerState } = {};
   const queryClient = new QueryClient();
+  const basename = import.meta.env.BASE_URL;
+  const location = `${basename.replace(/\/$/, '')}${url}`;
 
   const html = renderToString(
     <HelmetProvider context={helmetContext}>
       <QueryClientProvider client={queryClient}>
-        <StaticRouter location={url}>
+        <StaticRouter basename={basename} location={location}>
           <App />
         </StaticRouter>
       </QueryClientProvider>

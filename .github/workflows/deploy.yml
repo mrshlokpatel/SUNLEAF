@@ -36,7 +36,8 @@ jobs:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
           VITE_RAZORPAY_KEY_ID: ${{ secrets.VITE_RAZORPAY_KEY_ID }}
-          VITE_SITE_URL: https://www.sunleaffood.com
+          VITE_BASE_PATH: /SUNLEAF/
+          VITE_SITE_URL: https://mrshlokpatel.github.io/SUNLEAF
 
       - name: Create SPA 404 fallback
         run: '[ -f dist/404.html ] || cp dist/index.html dist/404.html'
