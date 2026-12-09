@@ -71,7 +71,7 @@ export function HeroSection({ banners, products, settings }: HeroSectionProps) {
       onMouseMove={handleMouseMove}
       className={`relative overflow-hidden bg-gradient-to-br ${
         current?.bg_tint || 'from-[#FFF3E0] via-[#FDE4B8] to-[#FBF6E9]'
-      } transition-colors duration-700 pt-10 pb-16 sm:pt-14 sm:pb-24`}
+      } transition-colors duration-700 pt-28 pb-16 sm:pt-32 sm:pb-24`}
     >
       {/* Mouse Parallax Sun Glow */}
       <div

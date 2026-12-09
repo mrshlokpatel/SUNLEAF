@@ -25,7 +25,7 @@ export function CategoryPage() {
         <link rel="canonical" href={`${settings.site_url}/category/${category.slug}`} />
       </Helmet>
 
-      <section className={`bg-gradient-to-br ${category.gradientClass} py-12 sm:py-16 border-b border-ink/10`}>
+      <section className={`bg-gradient-to-br ${category.gradientClass} pt-28 pb-12 sm:pt-32 sm:pb-16 border-b border-ink/10`}>
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Link
             to="/products"

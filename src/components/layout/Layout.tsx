@@ -13,6 +13,7 @@ interface LayoutProps {
 
 export function Layout({ children }: LayoutProps) {
   const { pathname } = useLocation();
+  const hasTopGradient = pathname === '/' || pathname.startsWith('/category/');
 
   useEffect(() => {
     if (typeof window === 'undefined' || prefersReducedMotion()) return;
@@ -57,7 +58,7 @@ export function Layout({ children }: LayoutProps) {
         Skip to main content
       </a>
       <Header />
-      <main id="main-content" className="flex-1">
+      <main id="main-content" className={hasTopGradient ? 'flex-1' : 'flex-1 pt-20 sm:pt-24'}>
         {children}
       </main>
       <Footer />
