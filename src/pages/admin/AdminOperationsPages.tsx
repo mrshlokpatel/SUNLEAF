@@ -33,8 +33,8 @@ export function AdminCustomersPage() {
 
   return (
     <AdminLayout title="Customers & Roles">
-      <div className="rounded-card bg-white/90 border border-ink/10 p-5 shadow-soft overflow-x-auto">
-        <table className="w-full text-left text-xs">
+      <div className="rounded-card bg-white/90 border border-ink/10 p-4 sm:p-5 shadow-soft overflow-x-auto">
+        <table className="w-full min-w-[520px] text-left text-xs">
           <thead>
             <tr className="border-b border-ink/10 text-ink/60 uppercase">
               <th className="py-2">Name / Email</th>

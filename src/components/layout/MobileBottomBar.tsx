@@ -13,8 +13,8 @@ export function MobileBottomBar() {
   const subtotal = items.reduce((sum, i) => sum + i.unitPrice * i.qty, 0);
 
   return (
-    <div className="fixed bottom-0 inset-x-0 z-40 md:hidden bg-cream/95 backdrop-blur-md border-t border-ink/10 px-3 py-2 shadow-lg">
-      <div className="flex items-center gap-2.5">
+    <div className="fixed bottom-0 inset-x-0 z-40 md:hidden bg-cream/95 backdrop-blur-md border-t border-ink/10 px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] shadow-lg">
+      <div className="flex items-center gap-2">
         <a
           href={buildWhatsAppUrl(
             settings.whatsapp,
@@ -22,18 +22,18 @@ export function MobileBottomBar() {
           )}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex-1 flex items-center justify-center gap-2 rounded-full bg-leaf py-2.5 px-4 text-sm font-semibold text-cream"
+          className="flex-1 min-w-0 flex items-center justify-center gap-1.5 rounded-full bg-leaf py-2.5 px-3 text-xs sm:text-sm font-semibold text-cream whitespace-nowrap"
         >
-          <MessageCircle className="h-4 w-4" aria-hidden="true" />
-          WhatsApp
+          <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>WhatsApp</span>
         </a>
         <button
           type="button"
           onClick={openDrawer}
-          className="flex-1 flex items-center justify-center gap-2 rounded-full bg-deep py-2.5 px-4 text-sm font-semibold text-cream"
+          className="flex-1 min-w-0 flex items-center justify-center gap-1.5 rounded-full bg-deep py-2.5 px-3 text-xs sm:text-sm font-semibold text-cream"
         >
-          <ShoppingBag className="h-4 w-4" aria-hidden="true" />
-          <span>
+          <ShoppingBag className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span className="truncate">
             Cart {totalCount > 0 ? `(${totalCount}) · ${formatINR(subtotal)}` : '(0)'}
           </span>
         </button>

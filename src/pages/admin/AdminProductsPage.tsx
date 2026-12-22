@@ -457,7 +457,7 @@ function VariantInlineEditor({
       <button
         type="button"
         onClick={() => void onSave(variant.id, price, stock, tbc)}
-        className="ml-auto inline-flex items-center gap-1 rounded-full bg-leaf px-3 py-1 font-semibold text-cream"
+        className="w-full sm:w-auto sm:ml-auto inline-flex items-center justify-center gap-1 rounded-full bg-leaf px-3 py-1.5 sm:py-1 font-semibold text-cream"
       >
         <Save className="h-3 w-3" /> Save
       </button>

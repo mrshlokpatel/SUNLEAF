@@ -92,6 +92,8 @@ export function TrackOrderPage() {
               </label>
               <input
                 id="track-phone"
+                type="tel"
+                inputMode="tel"
                 required
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
@@ -137,7 +139,7 @@ export function TrackOrderPage() {
               </div>
 
               {currentStepIdx >= 0 ? (
-                <div className="grid grid-cols-5 gap-2 text-center">
+                <div className="grid grid-cols-3 sm:grid-cols-5 gap-3 sm:gap-2 text-center">
                   {STEPS.map((st, idx) => {
                     const done = idx <= currentStepIdx;
                     return (
@@ -177,16 +179,16 @@ export function TrackOrderPage() {
 
               <div className="border-t border-ink/10 pt-4 text-sm space-y-2">
                 {(order.items ?? []).map((item) => (
-                  <div key={item.id} className="flex justify-between">
-                    <span>
+                  <div key={item.id} className="flex justify-between gap-3">
+                    <span className="min-w-0">
                       {item.product_name} ({item.pack_label}) × {item.qty}
                     </span>
-                    <span className="font-semibold">{formatINR(item.line_total)}</span>
+                    <span className="font-semibold shrink-0">{formatINR(item.line_total)}</span>
                   </div>
                 ))}
-                <div className="flex justify-between font-bold text-deep pt-2 border-t border-ink/10">
-                  <span>Total ({order.payment_method.toUpperCase()} · {order.payment_status})</span>
-                  <span>{formatINR(order.total)}</span>
+                <div className="flex justify-between gap-3 font-bold text-deep pt-2 border-t border-ink/10">
+                  <span className="min-w-0">Total ({order.payment_method.toUpperCase()} · {order.payment_status})</span>
+                  <span className="shrink-0">{formatINR(order.total)}</span>
                 </div>
               </div>
             </div>

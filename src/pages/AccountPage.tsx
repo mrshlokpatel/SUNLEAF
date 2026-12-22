@@ -189,7 +189,7 @@ export function AccountPage() {
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-leaf">
                 {profile?.role || 'Customer'} Account
               </p>
-              <h1 className="font-serif text-3xl sm:text-4xl font-bold text-deep">
+              <h1 className="font-serif text-3xl sm:text-4xl font-bold text-deep break-words">
                 {profile?.full_name || user?.email}
               </h1>
               {profile?.company && (
@@ -210,7 +210,7 @@ export function AccountPage() {
             </button>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex sm:flex-wrap gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
             {[
               { id: 'orders', label: `Orders (${orders.length})`, icon: Package },
               { id: 'quotes', label: `Bulk Quotes (${quotes.length})`, icon: FileText },
@@ -224,7 +224,7 @@ export function AccountPage() {
                   key={t.id}
                   type="button"
                   onClick={() => setTab(t.id as typeof tab)}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
+                  className={`shrink-0 inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
                     tab === t.id ? 'bg-deep text-cream' : 'bg-white/80 text-deep border border-ink/10'
                   }`}
                 >
@@ -363,20 +363,22 @@ export function AccountPage() {
                   onChange={(e) => setNewAddr({ ...newAddr, label: e.target.value })}
                   className="w-full rounded-2xl border border-ink/15 bg-cream/50 px-3.5 py-2 text-sm"
                 />
-                <div className="grid grid-cols-2 gap-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <input
                     required
                     placeholder="Full Name"
                     value={newAddr.full_name}
                     onChange={(e) => setNewAddr({ ...newAddr, full_name: e.target.value })}
-                    className="rounded-2xl border border-ink/15 bg-cream/50 px-3.5 py-2 text-sm"
+                    className="w-full min-w-0 rounded-2xl border border-ink/15 bg-cream/50 px-3.5 py-2 text-sm"
                   />
                   <input
                     required
+                    type="tel"
+                    inputMode="tel"
                     placeholder="Phone"
                     value={newAddr.phone}
                     onChange={(e) => setNewAddr({ ...newAddr, phone: e.target.value })}
-                    className="rounded-2xl border border-ink/15 bg-cream/50 px-3.5 py-2 text-sm"
+                    className="w-full min-w-0 rounded-2xl border border-ink/15 bg-cream/50 px-3.5 py-2 text-sm"
                   />
                 </div>
                 <input
@@ -386,27 +388,28 @@ export function AccountPage() {
                   onChange={(e) => setNewAddr({ ...newAddr, line1: e.target.value })}
                   className="w-full rounded-2xl border border-ink/15 bg-cream/50 px-3.5 py-2 text-sm"
                 />
-                <div className="grid grid-cols-3 gap-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                   <input
                     required
                     placeholder="City"
                     value={newAddr.city}
                     onChange={(e) => setNewAddr({ ...newAddr, city: e.target.value })}
-                    className="rounded-2xl border border-ink/15 bg-cream/50 px-3.5 py-2 text-sm"
+                    className="w-full min-w-0 rounded-2xl border border-ink/15 bg-cream/50 px-3.5 py-2 text-sm"
                   />
                   <input
                     required
                     placeholder="State"
                     value={newAddr.state}
                     onChange={(e) => setNewAddr({ ...newAddr, state: e.target.value })}
-                    className="rounded-2xl border border-ink/15 bg-cream/50 px-3.5 py-2 text-sm"
+                    className="w-full min-w-0 rounded-2xl border border-ink/15 bg-cream/50 px-3.5 py-2 text-sm"
                   />
                   <input
                     required
+                    inputMode="numeric"
                     placeholder="Pincode"
                     value={newAddr.pincode}
                     onChange={(e) => setNewAddr({ ...newAddr, pincode: e.target.value })}
-                    className="rounded-2xl border border-ink/15 bg-cream/50 px-3.5 py-2 text-sm"
+                    className="w-full min-w-0 rounded-2xl border border-ink/15 bg-cream/50 px-3.5 py-2 text-sm"
                   />
                 </div>
                 <button

@@ -15,7 +15,7 @@ export function Footer() {
   ];
 
   return (
-    <footer className="relative mt-20 bg-deep text-cream overflow-hidden">
+    <footer className="relative mt-12 sm:mt-20 bg-deep text-cream overflow-hidden">
       {/* Horizon Curve Motif */}
       <div className="bg-cream">
         <svg
@@ -32,7 +32,7 @@ export function Footer() {
         </svg>
       </div>
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10 pb-24 md:pb-12">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10 pb-28 md:pb-12">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-4">
             <BrandLogo dark />

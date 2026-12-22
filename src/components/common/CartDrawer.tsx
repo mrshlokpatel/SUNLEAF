@@ -28,7 +28,7 @@ export function CartDrawer() {
         onClick={closeDrawer}
       />
       <aside className="relative z-10 flex h-full w-full max-w-md flex-col bg-cream shadow-2xl border-l border-ink/10">
-        <div className="flex items-center justify-between border-b border-ink/10 px-6 py-4">
+        <div className="flex items-center justify-between border-b border-ink/10 px-4 sm:px-6 py-4">
           <div className="flex items-center gap-2.5">
             <ShoppingBag className="h-5 w-5 text-leaf" aria-hidden="true" />
             <h2 className="font-serif text-2xl font-bold text-deep">
@@ -46,7 +46,7 @@ export function CartDrawer() {
         </div>
 
         {/* Free shipping progress */}
-        <div className="bg-sun/15 px-6 py-3 border-b border-sun/25">
+        <div className="bg-sun/15 px-4 sm:px-6 py-3 border-b border-sun/25">
           <p className="text-xs font-medium text-deep">
             {remaining === 0
               ? 'You unlocked Free Standard Shipping across India!'
@@ -60,7 +60,7 @@ export function CartDrawer() {
           </div>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-6 py-4 space-y-4">
+        <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 space-y-4">
           {items.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center text-center py-12">
               <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-sun/25 text-deep">
@@ -169,7 +169,7 @@ export function CartDrawer() {
         </div>
 
         {items.length > 0 && (
-          <div className="border-t border-ink/10 bg-white/70 px-6 py-4 space-y-3">
+          <div className="border-t border-ink/10 bg-white/70 px-4 sm:px-6 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] space-y-3">
             <div className="flex items-center justify-between text-sm">
               <span className="text-ink/75">Subtotal (GST inclusive)</span>
               <span className="font-serif text-xl font-bold text-deep">

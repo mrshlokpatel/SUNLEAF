@@ -71,12 +71,12 @@ export function HeroSection({ banners, products, settings }: HeroSectionProps) {
       onMouseMove={handleMouseMove}
       className={`relative overflow-hidden bg-gradient-to-br ${
         current?.bg_tint || 'from-[#FFF3E0] via-[#FDE4B8] to-[#FBF6E9]'
-      } transition-colors duration-700 pt-28 pb-16 sm:pt-32 sm:pb-24`}
+      } transition-colors duration-700 pt-24 pb-12 sm:pt-32 sm:pb-24`}
     >
       {/* Mouse Parallax Sun Glow */}
       <div
         aria-hidden="true"
-        className="sun-glow pointer-events-none absolute left-1/2 top-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full transition-transform duration-300 ease-out"
+        className="sun-glow pointer-events-none absolute left-1/2 top-1/2 h-[320px] w-[320px] sm:h-[520px] sm:w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full transition-transform duration-300 ease-out"
         style={{
           transform: `translate(calc(-50% + ${parallax.x}px), calc(-50% + ${parallax.y}px))`,
         }}
@@ -119,16 +119,16 @@ export function HeroSection({ banners, products, settings }: HeroSectionProps) {
               </motion.div>
             </AnimatePresence>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
               <Link
                 to="/products"
-                className="inline-flex items-center gap-2 rounded-full bg-deep px-6 py-3.5 text-sm font-semibold text-cream shadow-leaf hover:bg-leaf transition-colors"
+                className="w-full sm:w-auto justify-center inline-flex items-center gap-2 rounded-full bg-deep px-6 py-3 sm:py-3.5 text-sm font-semibold text-cream shadow-leaf hover:bg-leaf transition-colors"
               >
                 Shop Now <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/bulk-order"
-                className="inline-flex items-center gap-2 rounded-full bg-cream/90 border border-deep/25 px-6 py-3.5 text-sm font-semibold text-deep hover:bg-sun/35 transition-colors"
+                className="w-full sm:w-auto justify-center inline-flex items-center gap-2 rounded-full bg-cream/90 border border-deep/25 px-6 py-3 sm:py-3.5 text-sm font-semibold text-deep hover:bg-sun/35 transition-colors"
               >
                 <PackageCheck className="h-4 w-4 text-leaf" aria-hidden="true" />
                 Bulk / Export Order
@@ -158,7 +158,7 @@ export function HeroSection({ banners, products, settings }: HeroSectionProps) {
           </div>
 
           {/* Right Floating Pouch Stack */}
-          <div className="lg:col-span-5 relative flex items-center justify-center min-h-[340px] sm:min-h-[420px]">
+          <div className="lg:col-span-5 relative flex items-center justify-center min-h-[260px] sm:min-h-[420px]">
             {/* Background secondary pouch */}
             {sideProduct && (
               <div className="hidden sm:block absolute -right-2 top-8 w-44 opacity-85 rotate-6 pointer-events-none">
@@ -196,11 +196,11 @@ export function HeroSection({ banners, products, settings }: HeroSectionProps) {
                       width={420}
                       height={490}
                       priority
-                      className="w-60 sm:w-72 h-auto drop-shadow-2xl"
+                      className="w-48 sm:w-72 h-auto drop-shadow-2xl"
                     />
                   </Link>
 
-                  <div className="glass-card mt-2 rounded-full px-4 py-2 text-center shadow-soft">
+                  <div className="glass-card mt-2 max-w-full rounded-full px-3.5 sm:px-4 py-2 text-center shadow-soft">
                     <Link
                       to={`/products/${featuredProduct.slug}`}
                       className="text-xs font-semibold text-deep hover:text-leaf"

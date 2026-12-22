@@ -6,10 +6,10 @@ interface BrandLogoProps {
 
 export function BrandLogo({ compact = false, dark = false, size = 'sm' }: BrandLogoProps) {
   const badgeSize =
-    size === 'lg' ? 'h-24 w-24 sm:h-28 sm:w-28' : 'h-11 w-11 sm:h-12 sm:w-12';
+    size === 'lg' ? 'h-20 w-20 sm:h-28 sm:w-28' : 'h-9 w-9 sm:h-12 sm:w-12';
 
   return (
-    <span className="inline-flex items-center gap-2.5 sm:gap-3 select-none">
+    <span className="inline-flex items-center gap-2 sm:gap-3 select-none min-w-0">
       <img
         src={`${import.meta.env.BASE_URL}images/sunleaf-logo.png`}
         alt="SUNLEAF FOOD INDUSTRIES — Be Delicious Every Moment"
@@ -23,17 +23,17 @@ export function BrandLogo({ compact = false, dark = false, size = 'sm' }: BrandL
           <span
             style={{ fontFamily: '"Cinzel", "Cormorant Garamond", Georgia, serif' }}
             className={`${
-              size === 'lg' ? 'text-2xl sm:text-3xl' : 'text-[18px] sm:text-[21px]'
-            } font-semibold uppercase tracking-[0.14em] ${
+              size === 'lg' ? 'text-2xl sm:text-3xl' : 'text-[16px] sm:text-[21px]'
+            } font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] ${
               dark ? 'text-cream' : 'text-[#133B22]'
             }`}
           >
             SUNLEAF
           </span>
           <span
-            className={`mt-1 ${
-              size === 'lg' ? 'text-[11px]' : 'text-[9px] sm:text-[10px]'
-            } font-semibold uppercase tracking-[0.26em] ${
+            className={`mt-0.5 sm:mt-1 ${
+              size === 'lg' ? 'text-[10px] sm:text-[11px]' : 'text-[8px] sm:text-[10px]'
+            } font-semibold uppercase tracking-[0.18em] sm:tracking-[0.26em] whitespace-nowrap ${
               dark ? 'text-sun' : 'text-[#B5842A]'
             }`}
           >

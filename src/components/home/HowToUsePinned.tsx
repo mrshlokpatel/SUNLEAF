@@ -125,7 +125,7 @@ export function HowToUsePinned({ showcaseProduct }: HowToUsePinnedProps) {
           {/* Center CSS-Sticky Pouch (no GSAP DOM pin reparenting) */}
           <div className="lg:col-span-6 lg:sticky lg:top-28 flex flex-col items-center justify-center py-4">
             <div className="relative flex items-center justify-center">
-              <div className="sun-glow absolute h-72 w-72 rounded-full pointer-events-none" />
+              <div className="sun-glow absolute h-56 w-56 sm:h-72 sm:w-72 rounded-full pointer-events-none" />
               {showcaseProduct && (
                 <ProductImage
                   image={primaryImage}
@@ -133,7 +133,7 @@ export function HowToUsePinned({ showcaseProduct }: HowToUsePinnedProps) {
                   variant="cutout"
                   width={380}
                   height={450}
-                  className="relative z-10 w-56 sm:w-68 h-auto drop-shadow-2xl"
+                  className="relative z-10 w-44 sm:w-72 h-auto drop-shadow-2xl"
                 />
               )}
             </div>

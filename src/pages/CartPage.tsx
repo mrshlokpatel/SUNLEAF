@@ -43,7 +43,7 @@ export function CartPage() {
               <p className="mt-1 text-sm text-ink/70">
                 Browse our retail Sunleaf Spices packs or request a bulk quote for commercial orders.
               </p>
-              <div className="mt-6 flex justify-center gap-3">
+              <div className="mt-6 flex flex-wrap justify-center gap-3">
                 <Link
                   to="/products"
                   className="rounded-full bg-deep px-6 py-3 text-sm font-semibold text-cream hover:bg-leaf"
@@ -66,7 +66,7 @@ export function CartPage() {
                     key={item.variantId}
                     className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-card bg-white/85 border border-ink/10 p-4 shadow-soft"
                   >
-                    <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-3 sm:gap-4 min-w-0 w-full sm:w-auto">
                       <div className="h-20 w-16 shrink-0 rounded-xl bg-cream flex items-center justify-center border border-ink/5">
                         {item.imageUrl ? (
                           <img
@@ -82,10 +82,10 @@ export function CartPage() {
                           </span>
                         )}
                       </div>
-                      <div>
+                      <div className="min-w-0">
                         <Link
                           to={`/products/${item.slug}`}
-                          className="font-serif text-xl font-bold text-deep hover:text-leaf"
+                          className="font-serif text-lg sm:text-xl font-bold text-deep hover:text-leaf block break-words"
                         >
                           {item.name}
                         </Link>
@@ -103,7 +103,7 @@ export function CartPage() {
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-4 self-end sm:self-center">
+                    <div className="flex items-center justify-between sm:justify-end gap-3 sm:gap-4 w-full sm:w-auto pt-2 sm:pt-0 border-t sm:border-t-0 border-ink/10">
                       <div className="inline-flex items-center rounded-full border border-ink/15 bg-cream">
                         <button
                           type="button"
@@ -123,24 +123,26 @@ export function CartPage() {
                           <Plus className="h-3.5 w-3.5" />
                         </button>
                       </div>
-                      <span className="w-20 text-right font-semibold text-deep">
-                        {formatINR(item.unitPrice * item.qty)}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => removeItem(item.variantId)}
-                        aria-label={`Remove ${item.name}`}
-                        className="text-ink/45 hover:text-chilli p-1"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </button>
+                      <div className="flex items-center gap-3">
+                        <span className="text-right font-semibold text-deep">
+                          {formatINR(item.unitPrice * item.qty)}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => removeItem(item.variantId)}
+                          aria-label={`Remove ${item.name}`}
+                          className="text-ink/45 hover:text-chilli p-1"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </button>
+                      </div>
                     </div>
                   </div>
                 ))}
               </div>
 
               <aside className="lg:col-span-4">
-                <div className="sticky top-24 rounded-card bg-white/90 border border-ink/10 p-6 shadow-soft space-y-4">
+                <div className="lg:sticky lg:top-24 rounded-card bg-white/90 border border-ink/10 p-5 sm:p-6 shadow-soft space-y-4">
                   <h2 className="font-serif text-2xl font-bold text-deep">Order Summary</h2>
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between">

@@ -147,11 +147,11 @@ export function ProductsPage() {
             </div>
 
             {/* Category Pills */}
-            <div className="flex flex-wrap gap-2">
+            <div className="flex sm:flex-wrap gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
               <button
                 type="button"
                 onClick={() => handleCategoryChange('all')}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                   selectedCategory === 'all'
                     ? 'bg-deep text-cream'
                     : 'bg-cream text-ink/80 hover:bg-sun/30'
@@ -164,7 +164,7 @@ export function ProductsPage() {
                   key={cat.id}
                   type="button"
                   onClick={() => handleCategoryChange(cat.slug)}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                     selectedCategory === cat.slug
                       ? 'bg-deep text-cream'
                       : 'bg-cream text-ink/80 hover:bg-sun/30'

@@ -245,7 +245,7 @@ function QuoteEditorCard({
             className="mt-1 w-full rounded-xl border border-ink/15 bg-cream/50 px-2.5 py-1.5"
           />
         </label>
-        <div className="flex flex-col justify-end text-right">
+        <div className="flex flex-col justify-end text-left sm:text-right">
           <span className="text-ink/60">Total incl. GST ({formatINR(gst)})</span>
           <span className="font-serif text-xl font-bold text-deep">{formatINR(total)}</span>
         </div>

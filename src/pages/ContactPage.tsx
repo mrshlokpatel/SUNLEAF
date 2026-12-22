@@ -135,6 +135,8 @@ export function ContactPage() {
                 <div>
                   <label className="block text-xs font-semibold text-deep mb-1">Phone / WhatsApp</label>
                   <input
+                    type="tel"
+                    inputMode="tel"
                     {...register('phone')}
                     className="w-full rounded-2xl border border-ink/15 bg-cream/50 px-4 py-2.5 text-sm focus:border-leaf focus:outline-none"
                   />

@@ -76,19 +76,19 @@ export function OrderSuccessPage() {
             {loading ? (
               <p className="text-xs text-ink/60">Loading order details...</p>
             ) : order ? (
-              <div className="rounded-card-sm bg-cream/70 border border-ink/10 p-5 text-left space-y-3 text-sm">
-                <div className="flex justify-between">
-                  <span className="text-ink/70">Recipient</span>
-                  <span className="font-semibold text-deep">{order.guest_name}</span>
+              <div className="rounded-card-sm bg-cream/70 border border-ink/10 p-4 sm:p-5 text-left space-y-3 text-sm">
+                <div className="flex justify-between gap-3">
+                  <span className="text-ink/70 shrink-0">Recipient</span>
+                  <span className="font-semibold text-deep text-right break-words">{order.guest_name}</span>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-ink/70">Payment</span>
-                  <span className="font-semibold text-deep">
+                <div className="flex justify-between gap-3">
+                  <span className="text-ink/70 shrink-0">Payment</span>
+                  <span className="font-semibold text-deep text-right">
                     {order.payment_method.toUpperCase()} ({order.payment_status})
                   </span>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-ink/70">Total Amount</span>
+                <div className="flex justify-between gap-3">
+                  <span className="text-ink/70 shrink-0">Total Amount</span>
                   <span className="font-bold text-deep">{formatINR(order.total)}</span>
                 </div>
 

@@ -272,13 +272,13 @@ export function BulkOrderPage() {
 
             <div className="lg:col-span-8 space-y-6">
               {/* Line Items Builder */}
-              <div className="rounded-card bg-white/90 border border-ink/10 p-6 shadow-soft space-y-4">
-                <div className="flex items-center justify-between">
-                  <h2 className="font-serif text-2xl font-bold text-deep">1. Select Products &amp; Quantities</h2>
+              <div className="rounded-card bg-white/90 border border-ink/10 p-4 sm:p-6 shadow-soft space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <h2 className="font-serif text-xl sm:text-2xl font-bold text-deep">1. Select Products &amp; Quantities</h2>
                   <button
                     type="button"
                     onClick={addLine}
-                    className="inline-flex items-center gap-1 rounded-full bg-leaf/10 px-3.5 py-1.5 text-xs font-semibold text-leaf hover:bg-leaf hover:text-cream transition-colors"
+                    className="inline-flex items-center gap-1 rounded-full bg-leaf/10 px-3.5 py-1.5 text-xs font-semibold text-leaf hover:bg-leaf hover:text-cream transition-colors shrink-0"
                   >
                     <Plus className="h-3.5 w-3.5" /> Add Product Line
                   </button>
@@ -291,9 +291,9 @@ export function BulkOrderPage() {
                     return (
                       <div
                         key={line.id}
-                        className="rounded-2xl bg-cream/60 border border-ink/10 p-4 grid gap-3 sm:grid-cols-12 items-end"
+                        className="rounded-2xl bg-cream/60 border border-ink/10 p-3.5 sm:p-4 grid grid-cols-2 gap-3 sm:grid-cols-12 items-end"
                       >
-                        <div className="sm:col-span-5">
+                        <div className="col-span-2 sm:col-span-5">
                           <label className="block text-[11px] font-semibold text-deep mb-1">
                             Product
                           </label>
@@ -310,7 +310,7 @@ export function BulkOrderPage() {
                           </select>
                         </div>
 
-                        <div className="sm:col-span-3">
+                        <div className="col-span-1 sm:col-span-3">
                           <label className="block text-[11px] font-semibold text-deep mb-1">
                             Pack Size
                           </label>
@@ -333,7 +333,7 @@ export function BulkOrderPage() {
                           </select>
                         </div>
 
-                        <div className="sm:col-span-2">
+                        <div className="col-span-1 sm:col-span-2">
                           <label className="block text-[11px] font-semibold text-deep mb-1">
                             Qty (packs)
                           </label>
@@ -354,7 +354,7 @@ export function BulkOrderPage() {
                           />
                         </div>
 
-                        <div className="sm:col-span-2 flex items-center justify-between sm:justify-end gap-2">
+                        <div className="col-span-2 sm:col-span-2 flex items-center justify-between sm:justify-end gap-2">
                           <div className="text-right">
                             {variant?.price_tbc || (variant?.stock ?? 0) <= 0 ? (
                               <p className="text-[11px] font-semibold text-ink/70">On Quote</p>
@@ -383,8 +383,8 @@ export function BulkOrderPage() {
               </div>
 
               {/* Buyer Details */}
-              <div className="rounded-card bg-white/90 border border-ink/10 p-6 shadow-soft space-y-4">
-                <h2 className="font-serif text-2xl font-bold text-deep">2. Business &amp; Delivery Details</h2>
+              <div className="rounded-card bg-white/90 border border-ink/10 p-4 sm:p-6 shadow-soft space-y-4">
+                <h2 className="font-serif text-xl sm:text-2xl font-bold text-deep">2. Business &amp; Delivery Details</h2>
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
@@ -532,7 +532,7 @@ export function BulkOrderPage() {
             </div>
 
             <aside className="lg:col-span-4">
-              <div className="sticky top-24 rounded-card bg-white/90 border border-ink/10 p-6 shadow-soft space-y-4">
+              <div className="lg:sticky lg:top-24 rounded-card bg-white/90 border border-ink/10 p-4 sm:p-6 shadow-soft space-y-4">
                 <span className="inline-block rounded-full bg-sun/40 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-deep">
                   Indicative Estimate Only
                 </span>

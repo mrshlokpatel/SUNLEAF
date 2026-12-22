@@ -7,13 +7,15 @@
     scroll-behavior: smooth;
     background-color: #FBF6E9;
     color: #2B2A25;
+    overflow-x: clip;
   }
 
   body {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     background-color: #FBF6E9;
     color: #2B2A25;
-    overflow-x: hidden;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -44,6 +46,14 @@
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid rgba(43, 42, 37, 0.08);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Gentle floating loop respecting reduced motion */

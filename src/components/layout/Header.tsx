@@ -51,10 +51,10 @@ export function Header() {
   };
 
   return (
-    <header className="fixed top-3 inset-x-0 z-40 px-3 sm:px-6 lg:px-8 pointer-events-none">
+    <header className="fixed top-2.5 sm:top-3 inset-x-0 z-40 px-2.5 sm:px-6 lg:px-8 pointer-events-none">
       <div className="mx-auto max-w-7xl pointer-events-auto">
-        <div className="glass-card flex items-center justify-between gap-3 rounded-full px-4 py-2.5 sm:px-6 shadow-pill">
-          <Link to="/" aria-label="Sunleaf Spices Home" className="shrink-0">
+        <div className="glass-card flex items-center justify-between gap-2 sm:gap-3 rounded-full px-3 py-2 sm:px-6 sm:py-2.5 shadow-pill">
+          <Link to="/" aria-label="Sunleaf Spices Home" className="shrink-0 min-w-0">
             <BrandLogo />
           </Link>
 
@@ -79,7 +79,7 @@ export function Header() {
           </nav>
 
           {/* Right Utility Actions */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="flex items-center gap-0.5 sm:gap-2 shrink-0">
             <a
               href={buildWhatsAppUrl(
                 settings.whatsapp,
@@ -152,20 +152,20 @@ export function Header() {
         {searchOpen && (
           <form
             onSubmit={handleSearchSubmit}
-            className="mt-2 glass-card flex items-center gap-2 rounded-full px-4 py-2 shadow-soft"
+            className="mt-2 glass-card flex items-center gap-2 rounded-full px-3.5 sm:px-4 py-2 shadow-soft"
           >
             <Search className="h-4 w-4 text-ink/50 shrink-0" aria-hidden="true" />
             <input
               type="search"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="Search spices, spray-dried mango, makhana, honey, oil..."
+              placeholder="Search spices, mango, makhana, honey..."
               autoFocus
-              className="w-full bg-transparent text-sm text-ink placeholder:text-ink/50 focus:outline-none"
+              className="min-w-0 flex-1 bg-transparent text-sm text-ink placeholder:text-ink/50 focus:outline-none"
             />
             <button
               type="submit"
-              className="rounded-full bg-deep px-4 py-1.5 text-xs font-semibold text-cream hover:bg-leaf transition-colors"
+              className="shrink-0 rounded-full bg-deep px-3.5 sm:px-4 py-1.5 text-xs font-semibold text-cream hover:bg-leaf transition-colors"
             >
               Search
             </button>
@@ -176,7 +176,7 @@ export function Header() {
         {mobileOpen && (
           <nav
             aria-label="Mobile navigation"
-            className="mt-2 glass-card rounded-card p-4 shadow-soft lg:hidden"
+            className="mt-2 rounded-card bg-cream/95 backdrop-blur-md border border-ink/10 p-3.5 sm:p-4 shadow-soft lg:hidden max-h-[calc(100dvh-5.5rem)] overflow-y-auto"
           >
             <div className="grid grid-cols-2 gap-2">
               {NAV_LINKS.map((link) => (

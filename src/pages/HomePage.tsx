@@ -271,8 +271,8 @@ export function HomePage() {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="rounded-card-lg bg-gradient-to-br from-[#F7EFE0] to-[#EFE2C5] border border-ink/10 p-8 shadow-soft">
-                <div className="grid grid-cols-2 gap-4">
+              <div className="rounded-card-lg bg-gradient-to-br from-[#F7EFE0] to-[#EFE2C5] border border-ink/10 p-4 sm:p-8 shadow-soft">
+                <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
                   {[
                     { label: 'Product SKUs', value: '54', note: 'Across 7 pantry categories' },
                     { label: 'Retail & Bulk', value: 'Dual Flow', note: 'Direct Cart + B2B Quotes' },
@@ -281,15 +281,15 @@ export function HomePage() {
                   ].map((stat) => (
                     <div
                       key={stat.label}
-                      className="rounded-card-sm bg-cream/90 border border-ink/10 p-5"
+                      className="rounded-card-sm bg-cream/90 border border-ink/10 p-3.5 sm:p-5 min-w-0"
                     >
-                      <p className="text-xs font-medium uppercase tracking-wider text-leaf">
+                      <p className="text-[11px] sm:text-xs font-medium uppercase tracking-wider text-leaf">
                         {stat.label}
                       </p>
-                      <p className="mt-1 font-serif text-2xl sm:text-3xl font-bold text-deep">
+                      <p className="mt-1 font-serif text-xl sm:text-3xl font-bold text-deep break-words">
                         {stat.value}
                       </p>
-                      <p className="mt-1 text-xs text-ink/65">{stat.note}</p>
+                      <p className="mt-1 text-[11px] sm:text-xs text-ink/65">{stat.note}</p>
                     </div>
                   ))}
                 </div>
@@ -341,22 +341,22 @@ export function HomePage() {
       {/* 8. Bulk / Export CTA Strip */}
       <section className="py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-card-lg bg-gradient-to-r from-sun/35 via-[#FCE8A6] to-[#F5E0A3] border border-deep/10 p-8 sm:p-12 shadow-sun flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+          <div className="rounded-card-lg bg-gradient-to-r from-sun/35 via-[#FCE8A6] to-[#F5E0A3] border border-deep/10 p-6 sm:p-12 shadow-sun flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
             <div className="max-w-2xl">
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-deep">
                 Distributors · Exporters · HoReCa · Manufacturers
               </p>
-              <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-bold text-deep">
+              <h2 className="mt-2 font-serif text-2xl sm:text-4xl font-bold text-deep">
                 Need 5 kg, 25 kg Drums, or Private-Label Export Lots?
               </h2>
               <p className="mt-2 text-sm sm:text-base text-ink/80">
                 Build a multi-product bulk quote with tiered pricing, upload private-label artwork, and get an official proforma &amp; GST invoice online.
               </p>
             </div>
-            <div className="flex flex-wrap gap-3 shrink-0">
+            <div className="flex flex-col sm:flex-row w-full lg:w-auto gap-3 shrink-0">
               <Link
                 to="/bulk-order"
-                className="inline-flex items-center gap-2 rounded-full bg-deep px-6 py-3.5 text-sm font-semibold text-cream hover:bg-leaf transition-colors"
+                className="w-full sm:w-auto justify-center inline-flex items-center gap-2 rounded-full bg-deep px-6 py-3.5 text-sm font-semibold text-cream hover:bg-leaf transition-colors"
               >
                 Request Bulk Quote <ArrowRight className="h-4 w-4" />
               </Link>
@@ -367,7 +367,7 @@ export function HomePage() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-cream px-6 py-3.5 text-sm font-semibold text-deep border border-deep/20 hover:bg-white transition-colors"
+                className="w-full sm:w-auto justify-center inline-flex items-center gap-2 rounded-full bg-cream px-6 py-3.5 text-sm font-semibold text-deep border border-deep/20 hover:bg-white transition-colors"
               >
                 WhatsApp Sales
               </a>

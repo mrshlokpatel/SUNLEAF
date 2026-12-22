@@ -178,8 +178,8 @@ export function QuotePage() {
               </div>
 
               {/* Line Items Table */}
-              <div className="rounded-card bg-white/90 border border-ink/10 p-6 shadow-soft overflow-x-auto">
-                <table className="w-full text-left text-sm">
+              <div className="rounded-card bg-white/90 border border-ink/10 p-4 sm:p-6 shadow-soft overflow-x-auto">
+                <table className="w-full min-w-[460px] text-left text-sm">
                   <thead>
                     <tr className="border-b border-ink/10 text-xs uppercase text-ink/60">
                       <th className="py-2">Product</th>
@@ -247,17 +247,17 @@ export function QuotePage() {
                       ))
                     )}
                   </div>
-                  <form onSubmit={handleSendMessage} className="flex gap-2">
+                  <form onSubmit={handleSendMessage} className="flex flex-col sm:flex-row gap-2">
                     <input
                       value={messageText}
                       onChange={(e) => setMessageText(e.target.value)}
                       placeholder="Write a message to Sunleaf B2B desk..."
-                      className="flex-1 rounded-full border border-ink/15 bg-cream/60 px-4 py-2 text-xs"
+                      className="flex-1 min-w-0 rounded-full border border-ink/15 bg-cream/60 px-4 py-2 text-xs"
                     />
                     <button
                       type="submit"
                       disabled={actionBusy}
-                      className="inline-flex items-center gap-1 rounded-full bg-deep px-4 py-2 text-xs font-semibold text-cream hover:bg-leaf"
+                      className="inline-flex items-center justify-center gap-1 rounded-full bg-deep px-4 py-2 text-xs font-semibold text-cream hover:bg-leaf shrink-0"
                     >
                       <Send className="h-3.5 w-3.5" /> Send
                     </button>
@@ -280,27 +280,28 @@ export function QuotePage() {
                       onChange={(e) => setShippingAddr({ ...shippingAddr, line1: e.target.value })}
                       className="w-full rounded-2xl border border-ink/15 bg-cream/50 px-3.5 py-2 text-xs"
                     />
-                    <div className="grid grid-cols-3 gap-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                       <input
                         required
                         placeholder="City"
                         value={shippingAddr.city}
                         onChange={(e) => setShippingAddr({ ...shippingAddr, city: e.target.value })}
-                        className="rounded-2xl border border-ink/15 bg-cream/50 px-3 py-2 text-xs"
+                        className="w-full min-w-0 rounded-2xl border border-ink/15 bg-cream/50 px-3 py-2 text-xs"
                       />
                       <input
                         required
                         placeholder="State"
                         value={shippingAddr.state}
                         onChange={(e) => setShippingAddr({ ...shippingAddr, state: e.target.value })}
-                        className="rounded-2xl border border-ink/15 bg-cream/50 px-3 py-2 text-xs"
+                        className="w-full min-w-0 rounded-2xl border border-ink/15 bg-cream/50 px-3 py-2 text-xs"
                       />
                       <input
                         required
+                        inputMode="numeric"
                         placeholder="Pincode"
                         value={shippingAddr.pincode}
                         onChange={(e) => setShippingAddr({ ...shippingAddr, pincode: e.target.value })}
-                        className="rounded-2xl border border-ink/15 bg-cream/50 px-3 py-2 text-xs"
+                        className="w-full min-w-0 rounded-2xl border border-ink/15 bg-cream/50 px-3 py-2 text-xs"
                       />
                     </div>
 
@@ -342,11 +343,11 @@ export function QuotePage() {
 
                     {error && <p className="text-xs text-chilli font-medium">{error}</p>}
 
-                    <div className="flex gap-2.5 pt-1">
+                    <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
                       <button
                         type="submit"
                         disabled={actionBusy}
-                        className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-full bg-deep py-2.5 text-xs font-semibold text-cream hover:bg-leaf"
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-full bg-deep py-2.5 px-4 text-xs font-semibold text-cream hover:bg-leaf"
                       >
                         <CheckCircle2 className="h-4 w-4" /> Accept &amp; Place Bulk Order
                       </button>
@@ -354,7 +355,7 @@ export function QuotePage() {
                         type="button"
                         onClick={handleDecline}
                         disabled={actionBusy}
-                        className="inline-flex items-center gap-1 rounded-full border border-chilli/30 px-4 py-2.5 text-xs font-semibold text-chilli hover:bg-chilli/10"
+                        className="inline-flex items-center justify-center gap-1 rounded-full border border-chilli/30 px-4 py-2.5 text-xs font-semibold text-chilli hover:bg-chilli/10"
                       >
                         <XCircle className="h-4 w-4" /> Decline
                       </button>

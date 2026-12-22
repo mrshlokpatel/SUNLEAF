@@ -113,13 +113,13 @@ export function ProductCard({ product }: ProductCardProps) {
 
         {retailVariant && (
           <div className="mt-4 pt-3 border-t border-ink/10 flex items-center justify-between gap-2">
-            <div>
+            <div className="min-w-0">
               {hidePrice ? (
                 <>
                   <span className="text-xs font-semibold text-chilli">
                     Out of Stock
                   </span>
-                  <p className="text-[11px] text-ink/65">{retailVariant.pack_label}</p>
+                  <p className="text-[11px] text-ink/65 truncate">{retailVariant.pack_label}</p>
                 </>
               ) : (
                 <>
@@ -133,7 +133,7 @@ export function ProductCard({ product }: ProductCardProps) {
                       </span>
                     )}
                   </div>
-                  <p className="text-[11px] text-ink/65">{retailVariant.pack_label}</p>
+                  <p className="text-[11px] text-ink/65 truncate">{retailVariant.pack_label}</p>
                 </>
               )}
             </div>
@@ -142,7 +142,7 @@ export function ProductCard({ product }: ProductCardProps) {
               type="button"
               onClick={handleAddToCart}
               disabled={isOutOfStock}
-              className="inline-flex items-center gap-1.5 rounded-full bg-deep px-3.5 py-2 text-xs font-semibold text-cream hover:bg-leaf disabled:bg-ink/20 disabled:text-ink/55 disabled:cursor-not-allowed transition-colors"
+              className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-deep px-3.5 py-2 text-xs font-semibold text-cream hover:bg-leaf disabled:bg-ink/20 disabled:text-ink/55 disabled:cursor-not-allowed transition-colors"
             >
               <ShoppingBag className="h-3.5 w-3.5" aria-hidden="true" />
               {isOutOfStock ? 'Out of Stock' : 'Add'}

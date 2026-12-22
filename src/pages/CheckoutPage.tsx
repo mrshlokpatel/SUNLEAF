@@ -355,7 +355,7 @@ export function CheckoutPage() {
                 </div>
               )}
 
-              <div className="rounded-card bg-white/90 border border-ink/10 p-6 shadow-soft space-y-4">
+              <div className="rounded-card bg-white/90 border border-ink/10 p-4 sm:p-6 shadow-soft space-y-4">
                 <h2 className="font-serif text-2xl font-bold text-deep">
                   Contact &amp; Delivery Address
                 </h2>
@@ -388,6 +388,7 @@ export function CheckoutPage() {
                     <label className="block text-xs font-semibold text-deep mb-1">Phone / WhatsApp</label>
                     <input
                       type="tel"
+                      inputMode="tel"
                       {...register('phone')}
                       placeholder="10-digit mobile number"
                       className="w-full rounded-2xl border border-ink/15 bg-cream/50 px-4 py-2.5 text-sm focus:border-leaf focus:outline-none"
@@ -442,6 +443,7 @@ export function CheckoutPage() {
                   <div>
                     <label className="block text-xs font-semibold text-deep mb-1">Pincode</label>
                     <input
+                      inputMode="numeric"
                       {...register('pincode')}
                       maxLength={6}
                       placeholder="380001"
@@ -463,7 +465,7 @@ export function CheckoutPage() {
                 </div>
               </div>
 
-              <div className="rounded-card bg-white/90 border border-ink/10 p-6 shadow-soft space-y-4">
+              <div className="rounded-card bg-white/90 border border-ink/10 p-4 sm:p-6 shadow-soft space-y-4">
                 <h2 className="font-serif text-2xl font-bold text-deep">Payment Method</h2>
 
                 <div className="grid gap-3 sm:grid-cols-2">
@@ -522,19 +524,19 @@ export function CheckoutPage() {
             </div>
 
             <aside className="lg:col-span-5">
-              <div className="sticky top-24 rounded-card bg-white/90 border border-ink/10 p-6 shadow-soft space-y-5">
+              <div className="lg:sticky lg:top-24 rounded-card bg-white/90 border border-ink/10 p-4 sm:p-6 shadow-soft space-y-5">
                 <h2 className="font-serif text-2xl font-bold text-deep">Order Review</h2>
 
                 <ul className="divide-y divide-ink/10 max-h-60 overflow-y-auto pr-1 text-sm">
                   {items.map((item) => (
                     <li key={item.variantId} className="py-2.5 flex justify-between gap-3">
-                      <div>
-                        <p className="font-medium text-deep">{item.name}</p>
+                      <div className="min-w-0">
+                        <p className="font-medium text-deep truncate">{item.name}</p>
                         <p className="text-xs text-ink/60">
                           {item.packLabel} × {item.qty}
                         </p>
                       </div>
-                      <span className="font-semibold text-deep">
+                      <span className="font-semibold text-deep shrink-0">
                         {formatINR(item.unitPrice * item.qty)}
                       </span>
                     </li>
@@ -542,7 +544,7 @@ export function CheckoutPage() {
                 </ul>
 
                 <div className="flex gap-2">
-                  <div className="relative flex-1">
+                  <div className="relative flex-1 min-w-0">
                     <Tag className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-ink/45" />
                     <input
                       type="text"

@@ -167,7 +167,7 @@ export function ProductDetailPage() {
 
       <section className="py-8 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs text-ink/65">
+          <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs text-ink/65">
             <Link to="/" className="hover:text-deep">Home</Link>
             <span>/</span>
             <Link to={`/category/${product.category_slug}`} className="hover:text-deep">
@@ -180,7 +180,7 @@ export function ProductDetailPage() {
           <div className="grid gap-10 lg:grid-cols-12">
             {/* Left Image Frame + Multi-Angle Gallery */}
             <div className="lg:col-span-5">
-              <div className="sticky top-24 rounded-card-lg bg-white border border-ink/10 p-6 sm:p-8 shadow-soft">
+              <div className="lg:sticky lg:top-24 rounded-card-lg bg-white border border-ink/10 p-4 sm:p-8 shadow-soft">
                 <ProductImage
                   image={activeImage}
                   productName={product.name}
@@ -188,12 +188,12 @@ export function ProductDetailPage() {
                   width={480}
                   height={560}
                   priority
-                  className={`w-full max-h-[460px] mx-auto rounded-card-sm ${
+                  className={`w-full max-h-[320px] sm:max-h-[460px] mx-auto rounded-card-sm ${
                     isLifestylePhoto ? 'object-cover aspect-square' : 'object-contain'
                   }`}
                 />
                 {galleryImages.length > 1 && (
-                  <div className="mt-4 flex items-center justify-center gap-2.5">
+                  <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
                     {galleryImages.map((img, idx) => (
                       <button
                         key={img.id}
@@ -341,7 +341,7 @@ export function ProductDetailPage() {
                       type="button"
                       onClick={handleAdd}
                       disabled={isOutOfStock}
-                      className="flex-1 min-w-[180px] inline-flex items-center justify-center gap-2 rounded-full bg-deep px-6 py-3 text-sm font-semibold text-cream hover:bg-leaf disabled:bg-ink/20 disabled:text-ink/55 disabled:cursor-not-allowed transition-colors"
+                      className="flex-1 min-w-[140px] inline-flex items-center justify-center gap-2 rounded-full bg-deep px-5 sm:px-6 py-3 text-sm font-semibold text-cream hover:bg-leaf disabled:bg-ink/20 disabled:text-ink/55 disabled:cursor-not-allowed transition-colors"
                     >
                       <ShoppingBag className="h-4 w-4" aria-hidden="true" />
                       {isOutOfStock ? 'Out of Stock' : 'Add to Cart'}
@@ -460,20 +460,20 @@ export function ProductDetailPage() {
                 {activeTab === 'nutrition' && (
                   <div className="space-y-3 text-sm">
                     <dl className="divide-y divide-ink/10">
-                      <div className="py-2 flex justify-between gap-4">
-                        <dt className="text-ink/65">Shelf Life</dt>
-                        <dd className="font-medium text-deep">{product.shelf_life}</dd>
+                      <div className="py-2 flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4">
+                        <dt className="text-ink/65 shrink-0">Shelf Life</dt>
+                        <dd className="font-medium text-deep sm:text-right">{product.shelf_life}</dd>
                       </div>
-                      <div className="py-2 flex justify-between gap-4">
-                        <dt className="text-ink/65">Origin</dt>
-                        <dd className="font-medium text-deep">
+                      <div className="py-2 flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4">
+                        <dt className="text-ink/65 shrink-0">Origin</dt>
+                        <dd className="font-medium text-deep sm:text-right">
                           {product.origin || 'Ahmedabad, Gujarat, India'}
                         </dd>
                       </div>
                       {Object.entries(product.nutrition).map(([k, v]) => (
-                        <div key={k} className="py-2 flex justify-between gap-4">
-                          <dt className="text-ink/65">{k}</dt>
-                          <dd className="font-medium text-deep">{v}</dd>
+                        <div key={k} className="py-2 flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4">
+                          <dt className="text-ink/65 shrink-0">{k}</dt>
+                          <dd className="font-medium text-deep sm:text-right">{v}</dd>
                         </div>
                       ))}
                     </dl>
