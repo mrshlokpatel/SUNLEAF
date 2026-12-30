@@ -2,7 +2,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.47.10';
 import { z } from 'https://esm.sh/zod@3.24.1';
 import { getCorsHeaders } from '../_shared/cors.ts';
 import { checkRateLimit, verifyTurnstileToken } from '../_shared/rateLimit.ts';
-import { sendResendEmail } from '../_shared/email.ts';
+import { escapeHtml, sendResendEmail } from '../_shared/email.ts';
 
 const BulkQuoteSchema = z.object({
   buyer_type: z.enum(['distributor', 'retailer', 'manufacturer', 'exporter', 'hotel_restaurant']),
@@ -141,18 +141,76 @@ Deno.serve(async (req) => {
 
     await admin.from('quote_items').insert(quoteItems);
 
-    const siteUrl = Deno.env.get('SITE_URL') || 'https://sunleaffood.com';
+    const { data: settingRow } = await admin
+      .from('settings')
+      .select('value')
+      .eq('key', 'bulk_order_email')
+      .maybeSingle();
+
+    const siteUrl = Deno.env.get('SITE_URL') || 'https://www.sunleaffood.com';
     const quoteUrl = `${siteUrl}/quote/${quoteRow.token}`;
     const adminEmail = Deno.env.get('ADMIN_NOTIFICATION_EMAIL') || 'Sunleafspices.2026@gmail.com';
+    const configuredBulkEmail =
+      typeof settingRow?.value === 'string' && settingRow.value.trim()
+        ? settingRow.value.trim()
+        : null;
+    const bulkOrderEmail =
+      configuredBulkEmail ||
+      Deno.env.get('BULK_ORDER_NOTIFICATION_EMAIL') ||
+      'shlok4135@gmail.com';
+
+    const internalRecipients = Array.from(
+      new Set([adminEmail, bulkOrderEmail].map((e) => e.trim()).filter(Boolean))
+    );
+
+    const itemsRowsHtml = quoteItems
+      .map(
+        (qi) => `
+          <tr>
+            <td style="padding:8px;border:1px solid #ddd;">${escapeHtml(qi.product_name)}</td>
+            <td style="padding:8px;border:1px solid #ddd;">${escapeHtml(qi.pack_label)}</td>
+            <td style="padding:8px;border:1px solid #ddd;text-align:right;">${qi.qty}</td>
+            <td style="padding:8px;border:1px solid #ddd;text-align:right;">Rs ${Number(qi.indicative_unit_price).toFixed(2)}</td>
+            <td style="padding:8px;border:1px solid #ddd;text-align:right;">Rs ${(Number(qi.indicative_unit_price) * qi.qty).toFixed(2)}</td>
+          </tr>`
+      )
+      .join('');
+
+    const requirementsHtml = `
+      <h2>Bulk Quote Request ${escapeHtml(quoteRow.ref_no)}</h2>
+      <p><strong>Company:</strong> ${escapeHtml(data.company_name)} (${escapeHtml(data.buyer_type)})</p>
+      <p><strong>GSTIN:</strong> ${escapeHtml(data.gst_no || 'Not provided')}</p>
+      <p><strong>Contact:</strong> ${escapeHtml(data.contact_name)} &middot; ${escapeHtml(data.phone)} &middot; ${escapeHtml(data.email)}</p>
+      <p><strong>Delivery:</strong> ${escapeHtml(data.delivery_city)}, ${escapeHtml(data.delivery_country)}</p>
+      <p><strong>Required By:</strong> ${escapeHtml(data.required_by || 'Not specified')}</p>
+      <p><strong>Private Label / OEM:</strong> ${data.private_label ? 'Yes' : 'No'}${data.artwork_url ? ` (Artwork: ${escapeHtml(data.artwork_url)})` : ''}</p>
+      <p><strong>Packaging / Spec Notes:</strong> ${escapeHtml(data.notes || 'None')}</p>
+      <h3>Requested Product Lines</h3>
+      <table style="border-collapse:collapse;width:100%;font-size:14px;">
+        <thead>
+          <tr style="background:#0F4A2A;color:#FBF6E9;">
+            <th style="padding:8px;border:1px solid #ddd;text-align:left;">Product</th>
+            <th style="padding:8px;border:1px solid #ddd;text-align:left;">Pack Size</th>
+            <th style="padding:8px;border:1px solid #ddd;text-align:right;">Qty</th>
+            <th style="padding:8px;border:1px solid #ddd;text-align:right;">Indicative Unit</th>
+            <th style="padding:8px;border:1px solid #ddd;text-align:right;">Indicative Total</th>
+          </tr>
+        </thead>
+        <tbody>${itemsRowsHtml}</tbody>
+      </table>
+      <p style="margin-top:16px;">View or manage this quote at: <a href="${escapeHtml(quoteUrl)}">${escapeHtml(quoteUrl)}</a></p>
+    `;
 
     await sendResendEmail({
-      to: [data.email, adminEmail],
+      to: internalRecipients,
+      subject: `New Bulk Order Requirements: ${quoteRow.ref_no} (${data.company_name})`,
+      html: requirementsHtml,
+    });
+
+    await sendResendEmail({
+      to: data.email,
       subject: `Bulk Quote Request Received: ${quoteRow.ref_no} — SUNLEAFFOOD INDUSTRIES`,
-      html: `<h2>Bulk Quote Request ${quoteRow.ref_no}</h2>
-             <p><strong>Company:</strong> ${data.company_name} (${data.buyer_type})</p>
-             <p><strong>Contact:</strong> ${data.contact_name} · ${data.phone}</p>
-             <p><strong>Delivery:</strong> ${data.delivery_city}, ${data.delivery_country}</p>
-             <p>View or track your quote live at: <a href="${quoteUrl}">${quoteUrl}</a></p>`,
+      html: requirementsHtml,
     });
 
     return new Response(

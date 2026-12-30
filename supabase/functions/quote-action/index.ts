@@ -1,7 +1,7 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.47.10';
 import { z } from 'https://esm.sh/zod@3.24.1';
 import { getCorsHeaders } from '../_shared/cors.ts';
-import { sendResendEmail } from '../_shared/email.ts';
+import { escapeHtml, sendResendEmail } from '../_shared/email.ts';
 
 const QuoteActionSchema = z.discriminatedUnion('action', [
   z.object({
@@ -72,7 +72,20 @@ Deno.serve(async (req) => {
       });
     }
 
+    const { data: bulkSetting } = await admin
+      .from('settings')
+      .select('value')
+      .eq('key', 'bulk_order_email')
+      .maybeSingle();
+
     const adminEmail = Deno.env.get('ADMIN_NOTIFICATION_EMAIL') || 'Sunleafspices.2026@gmail.com';
+    const bulkOrderEmail =
+      (typeof bulkSetting?.value === 'string' && bulkSetting.value.trim()) ||
+      Deno.env.get('BULK_ORDER_NOTIFICATION_EMAIL') ||
+      'shlok4135@gmail.com';
+    const internalRecipients = Array.from(
+      new Set([adminEmail, bulkOrderEmail].map((e) => e.trim()).filter(Boolean))
+    );
 
     if (parsed.data.action === 'message') {
       await admin.from('quote_messages').insert({
@@ -90,9 +103,9 @@ Deno.serve(async (req) => {
       }
 
       await sendResendEmail({
-        to: adminEmail,
+        to: internalRecipients,
         subject: `Quote Message on ${quote.ref_no} from ${quote.company_name}`,
-        html: `<p><strong>${parsed.data.sender_name}:</strong> ${parsed.data.message}</p>`,
+        html: `<p><strong>${escapeHtml(parsed.data.sender_name)}:</strong> ${escapeHtml(parsed.data.message)}</p>`,
       });
 
       return new Response(JSON.stringify({ ok: true }), {
@@ -284,9 +297,9 @@ Deno.serve(async (req) => {
     }
 
     await sendResendEmail({
-      to: [quote.email, adminEmail],
+      to: Array.from(new Set([quote.email, ...internalRecipients])),
       subject: `Bulk Quote ${quote.ref_no} Converted to Order ${orderNo}`,
-      html: `<p>Bulk order <strong>${orderNo}</strong> created for Rs ${total} via ${parsed.data.payment_method}.</p>`,
+      html: `<p>Bulk order <strong>${escapeHtml(orderNo)}</strong> created for Rs ${total} via ${escapeHtml(parsed.data.payment_method)}.</p>`,
     });
 
     return new Response(

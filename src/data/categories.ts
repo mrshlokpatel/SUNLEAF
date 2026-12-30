@@ -90,6 +90,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   tagline: 'Be Delicious Every Moment',
   site_url: 'https://sunleaffood.com',
   email: 'Sunleafspices.2026@gmail.com',
+  bulk_order_email: 'shlok4135@gmail.com',
   phone: '+91 98981 29634',
   whatsapp: '919898129634',
   address: 'Ahmedabad, Gujarat, India (Full factory address to be confirmed in Admin)',

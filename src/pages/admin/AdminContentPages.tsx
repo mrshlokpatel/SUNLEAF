@@ -258,6 +258,9 @@ export function AdminSettingsPage() {
           <label className="block">Email
             <input value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="mt-1 w-full rounded-xl border border-ink/15 bg-cream/50 px-3 py-2" />
           </label>
+          <label className="block">Bulk Order Requirements Email
+            <input type="email" value={form.bulk_order_email} onChange={(e) => setForm({ ...form, bulk_order_email: e.target.value })} className="mt-1 w-full rounded-xl border border-ink/15 bg-cream/50 px-3 py-2" />
+          </label>
           <label className="block">Phone / WhatsApp
             <input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="mt-1 w-full rounded-xl border border-ink/15 bg-cream/50 px-3 py-2" />
           </label>

@@ -216,7 +216,14 @@ export function BulkOrderPage() {
             Reference: {submittedQuote.ref_no}
           </h1>
           <p className="text-sm text-ink/75">
-            We emailed your unique quote tracking link. Once our Ahmedabad B2B desk prices your shipment and freight, you can review, negotiate, and accept directly from your quote page.
+            We emailed your unique quote tracking link, and forwarded all order requirements to{' '}
+            <a
+              href={`mailto:${settings.bulk_order_email || 'shlok4135@gmail.com'}`}
+              className="font-semibold text-leaf underline"
+            >
+              {settings.bulk_order_email || 'shlok4135@gmail.com'}
+            </a>
+            . Once our Ahmedabad B2B desk prices your shipment and freight, you can review, negotiate, and accept directly from your quote page.
           </p>
           <div className="flex flex-wrap justify-center gap-3 pt-2">
             <Link
@@ -567,6 +574,16 @@ export function BulkOrderPage() {
                 >
                   {isSubmitting ? 'Submitting RFQ...' : 'Submit Bulk Quote Request'}
                 </button>
+
+                <p className="text-center text-[11px] text-ink/65">
+                  All bulk requirements are sent to{' '}
+                  <a
+                    href={`mailto:${settings.bulk_order_email || 'shlok4135@gmail.com'}?subject=${encodeURIComponent('Bulk Order Requirement — Sunleaf Spices')}`}
+                    className="font-semibold text-leaf hover:underline break-all"
+                  >
+                    {settings.bulk_order_email || 'shlok4135@gmail.com'}
+                  </a>
+                </p>
               </div>
             </aside>
           </form>

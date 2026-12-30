@@ -261,6 +261,7 @@ export interface SiteSettings {
   tagline: string;
   site_url: string;
   email: string;
+  bulk_order_email: string;
   phone: string;
   whatsapp: string;
   address: string;

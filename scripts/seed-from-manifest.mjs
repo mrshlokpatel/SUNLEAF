@@ -87,6 +87,7 @@ function generateSqlSeed(items) {
     ['tagline', JSON.stringify('Be Delicious Every Moment')],
     ['site_url', JSON.stringify('https://sunleaffood.com')],
     ['email', JSON.stringify('Sunleafspices.2026@gmail.com')],
+    ['bulk_order_email', JSON.stringify('shlok4135@gmail.com')],
     ['phone', JSON.stringify('+91 98981 29634')],
     ['whatsapp', JSON.stringify('919898129634')],
     ['address', JSON.stringify('Ahmedabad, Gujarat, India (Full factory address to be confirmed in Admin)')],

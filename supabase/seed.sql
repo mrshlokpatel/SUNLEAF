@@ -18,6 +18,7 @@ INSERT INTO public.settings (key, value) VALUES ('brand_name', '"Sunleaf Spices"
 INSERT INTO public.settings (key, value) VALUES ('tagline', '"Be Delicious Every Moment"'::jsonb) ON CONFLICT (key) DO NOTHING;
 INSERT INTO public.settings (key, value) VALUES ('site_url', '"https://sunleaffood.com"'::jsonb) ON CONFLICT (key) DO NOTHING;
 INSERT INTO public.settings (key, value) VALUES ('email', '"Sunleafspices.2026@gmail.com"'::jsonb) ON CONFLICT (key) DO NOTHING;
+INSERT INTO public.settings (key, value) VALUES ('bulk_order_email', '"shlok4135@gmail.com"'::jsonb) ON CONFLICT (key) DO NOTHING;
 INSERT INTO public.settings (key, value) VALUES ('phone', '"+91 98981 29634"'::jsonb) ON CONFLICT (key) DO NOTHING;
 INSERT INTO public.settings (key, value) VALUES ('whatsapp', '"919898129634"'::jsonb) ON CONFLICT (key) DO NOTHING;
 INSERT INTO public.settings (key, value) VALUES ('address', '"Ahmedabad, Gujarat, India (Full factory address to be confirmed in Admin)"'::jsonb) ON CONFLICT (key) DO NOTHING;
